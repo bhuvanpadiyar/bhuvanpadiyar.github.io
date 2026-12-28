@@ -1,5 +1,4 @@
 window.GALLERY = [
-    "#PLAY BOLD (1).jpg",
     "-.png",
     "0f4e0784-d913-45b0-b9c1-aef1064b5b52.png",
     "20251225_225022.jpg",
@@ -11,10 +10,6 @@ window.GALLERY = [
     "20261219_220305.jpg",
     "20261219_220407.jpg",
     "2a6d8946f4770d4b53f820dea433fdd0.jpg",
-    "6.jpg",
-    "7.jpg",
-    "8.jpg",
-    "DM.jpg",
     "IMG_2043.JPG",
     "IMG_2048.JPG",
     "IMG_2070.JPG",
@@ -33,14 +28,7 @@ window.GALLERY = [
     "main4.jpg",
     "main5.jpg",
     "MRJ05430.jpg",
-    "NUCLEAR.jpg",
-    "RCB LANDSCAPE.jpg",
-    "SAMAY RAINA 1.jpg",
-    "SAMAY RAINA 2.jpg",
-    "SEEDHE MAUT.jpg",
     "Untitled Design (1).jpg",
-    "WWFS CAR.jpg",
-    "wwfs.jpg",
     "port1.jpg",
     "port2.jpg",
     "port3.jpg",
@@ -96,4 +84,18 @@ window.GALLERY = [
     "port53.jpg",
     "port54 (2).jpg",
     "port54.jpg"
+];
+
+window.DESIGN_GALLERY = [
+    { name: "RCB LANDSCAPE.jpg", title: "RCB champions", landscape: true },
+    { name: "SEEDHE MAUT.jpg", title: "Seedhe Maut", landscape: true },
+    { name: "6.jpg", title: "Concert poster with raised arms" },
+    { name: "7.jpg", title: "Concert poster with a front-facing performer" },
+    { name: "8.jpg", title: "Concert poster with a performer in profile" },
+    { name: "DM.jpg", title: "Shin Chan and Mogu Mogu" },
+    { name: "NUCLEAR.jpg", title: "Ferrari Formula 1" },
+    { name: "SAMAY RAINA 1.jpg", title: "Samay Raina, halftone version" },
+    { name: "SAMAY RAINA 2.jpg", title: "Samay Raina, color split version" },
+    { name: "WWFS CAR.jpg", title: "Lightning McQueen" },
+    { name: "wwfs.jpg", title: "Thor" }
 ];

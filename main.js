@@ -134,32 +134,19 @@ function setupGallery() {
     const grid = document.getElementById("gallery");
     if (!grid || !window.GALLERY) return;
 
-    const sources = window.GALLERY.slice();
-    sources.forEach((name, index) => {
-        const tile = document.createElement("button");
-        tile.type = "button";
-        tile.className = "gallery-item";
-        tile.setAttribute("aria-label", `View photograph ${index + 1} of ${sources.length}`);
-        const img = document.createElement("img");
-        img.src = mediaUrl(name);
-        img.alt = "Photograph by Bhuvan Padiyar";
-        img.loading = "lazy";
-        tile.appendChild(img);
-        grid.appendChild(tile);
-    });
-
     const lightbox = document.getElementById("lightbox");
     const lightboxImage = document.getElementById("lightbox-image");
     const counter = document.getElementById("lightbox-counter");
-    const tiles = Array.from(grid.querySelectorAll(".gallery-item"));
+    let activeGallery = [];
     let currentIndex = 0;
     let opener;
 
     function open(index) {
         currentIndex = index;
-        lightboxImage.src = mediaUrl(sources[index]);
-        lightboxImage.alt = "Photograph by Bhuvan Padiyar";
-        counter.textContent = `${index + 1} / ${tiles.length}`;
+        const artwork = activeGallery[index];
+        lightboxImage.src = mediaUrl(artwork.name);
+        lightboxImage.alt = artwork.title || "Photograph by Bhuvan Padiyar";
+        counter.textContent = `${index + 1} / ${activeGallery.length}`;
         lightbox.classList.add("active");
         document.body.style.overflow = "hidden";
     }
@@ -171,16 +158,40 @@ function setupGallery() {
     }
 
     function step(direction) {
-        open((currentIndex + direction + tiles.length) % tiles.length);
+        open((currentIndex + direction + activeGallery.length) % activeGallery.length);
     }
 
-    tiles.forEach((tile, index) => {
-        tile.addEventListener("click", () => {
-            opener = tile;
-            open(index);
-            document.getElementById("lightbox-close").focus();
+    function renderGallery(container, artwork, itemClass) {
+        artwork.forEach((entry, index) => {
+            const tile = document.createElement("button");
+            tile.type = "button";
+            tile.className = itemClass;
+            tile.classList.toggle("is-landscape", Boolean(entry.landscape));
+            tile.setAttribute("aria-label", entry.title
+                ? `View ${entry.title}`
+                : `View photograph ${index + 1} of ${artwork.length}`);
+
+            const img = document.createElement("img");
+            img.src = mediaUrl(entry.name);
+            img.alt = entry.title || "Photograph by Bhuvan Padiyar";
+            img.loading = "lazy";
+            tile.appendChild(img);
+            container.appendChild(tile);
+
+            tile.addEventListener("click", () => {
+                activeGallery = artwork;
+                opener = tile;
+                open(index);
+                document.getElementById("lightbox-close").focus();
+            });
         });
-    });
+    }
+
+    renderGallery(grid, window.GALLERY.map((name) => ({ name })), "gallery-item");
+    const designGrid = document.getElementById("design-gallery");
+    if (designGrid && window.DESIGN_GALLERY) {
+        renderGallery(designGrid, window.DESIGN_GALLERY, "design-item");
+    }
 
     document.getElementById("lightbox-close").addEventListener("click", close);
     document.getElementById("lightbox-next").addEventListener("click", () => step(1));
